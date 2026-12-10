@@ -6,7 +6,9 @@ For teams preparing for the latest RoboCup rule updates and the new GameControll
 This branch includes adaptations for updated competition rules, the new GameController integration, match communication behavior, 5v5 game support, and whistle detection. Penalty kick strategy has not yet been implemented. Please review and test the branch before using it in competition.
 
 ## NOTICE
-The latest RoboCup rules do not allow unicast communication between robots and impose limits on the data size of communication packets during matches. This part of the rules has not yet been addressed in the current open‑source code. If robot communication is required in the competition, the implementation in brain_communication.cpp needs to be modified to comply with the rules.
+This branch supports T1 and K1. The branch supporting T2 is [support_T2](https://github.com/BoosterRobotics/robocup_demo/tree/sandbox/support_T2).
+
+Before each match, use the remote controller to press `LT + A` to switch the robot to `kSoccer` mode and complete pre-match localization. After localization succeeds, press `LT + B` to hand control over to the GameController.
 
 ## introduction
 The Booster RoboCup demo allows the robot to make autonomous decisions to kick the ball and complete the full RoboCup match. It includes three programs: vision, brain, and game_controller.
@@ -22,6 +24,12 @@ The Booster RoboCup demo allows the robot to make autonomous decisions to kick t
 ```bash
 # Install ros-humble-backward-ros
 sudo apt-get install ros-humble-backward-ros
+```
+
+```bash
+# Install whistle_detection build dependencies (ALSA capture + FFTW float)
+sudo apt-get update
+sudo apt-get install libasound2-dev libfftw3-dev
 ```
 
 ```bash
@@ -47,9 +55,9 @@ This demo is designed for running on Booster K1, if you'd like to run this demo 
 ### About config: RLVisionKick.enableAutoVisualKick
 ```yaml
 RLVisionKick
-    enableAutoVisualKick: true // This feature is only supported on the Booster K1, requiring firmware version 1.5.2 or higher.
+    enableAutoVisualKick: true // This feature is only supported on the Booster K1, requiring firmware version 1.6.2 or higher.
 ```
-VisionKick is only support on K1 and requiring firmware version 1.5.2 or higher. See [Firmware 1.5.2 Install Reference](https://booster.feishu.cn/wiki/E3q5wF5SnitXZgkY18Uc8odBnXb#share-BYaDdL4nAoPfdcx2y3BcwORyndf) for install instruction.
+VisionKick is only support on K1 and requiring firmware version 1.6.1 or higher. See [Firmware 1.6.2 Install Reference](https://booster.feishu.cn/wiki/E3q5wF5SnitXZgkY18Uc8odBnXb#share-BYaDdL4nAoPfdcx2y3BcwORyndf) for install instruction.
 
 Please make sure you have installed latest Booster Robotics SDK.
 
@@ -107,4 +115,3 @@ Then run build_no_cuda.sh.
 ```bash
 ./scripts/start.sh
 ```
-
